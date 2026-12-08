@@ -107,6 +107,9 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--brass);margin:0}
 .btns button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .btns button.pri.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mb{display:flex;flex-wrap:wrap;gap:8px;min-height:20px;margin:10px 0}.mb i{width:18px;height:18px;border-radius:50%;background:var(--line);outline:2px solid transparent}.mb i.ac{outline-color:var(--acc)}.mb i.on{background:var(--brass)}.mb i.ac.on{background:var(--acc)}
+.tab{font:600 18px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--pan2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;margin:8px 0 4px;color:var(--ink);white-space:pre}
+.tab span{border-radius:4px;padding:0 1px}
+.tab span.now{background:var(--brass);color:#1a1009}
 footer{padding:16px max(3vw,16px) 28px;color:var(--mute);font-size:14px}
 kbd{border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--pan);font-family:inherit}
 @media(max-width:600px){.nx{text-align:left}.tabs button{padding:8px 14px;font-size:16px}}
@@ -208,6 +211,11 @@ const EX=[
  {id:'m6',g:'melodias',lv:3,n:'Escala de Mi menor',seq:back(N('6-0 6-2-2 6-3-3 5-0 5-2-2 5-3-3 4-0 4-2-2')),t:'Melancólica, casi flamenca, en las cuerdas graves.'},
  {id:'m11',g:'melodias',lv:3,n:'Cadencia andaluza con respuesta',seq:N('5-0 1-0 6-3-3 1-0 6-1-1 1-0 6-0 1-0'),t:'El pulgar baja La · Sol · Fa · Mi y el índice contesta con la cuerda 1 al aire.'},
  {id:'m7',g:'melodias',lv:4,n:'Pentatónica de La menor',seq:back(N('6-5-1 6-8-4 5-5-1 5-7-3 4-5-1 4-7-3 3-5-1 3-7-3 2-5-1 2-8-4 1-5-1 1-8-4')),t:'La escala de los solos de rock y blues. La mano queda fija en el traste 5.'},
+ {id:'b1',g:'basico',lv:1,n:'1 · Araña en una cuerda',seq:back(N('1-1-1 1-2-2 1-3-3 1-4-4')),t:'Índice, medio, anular y meñique, un dedo por traste, ida y vuelta en la cuerda 1.'},
+ {id:'b2',g:'basico',lv:1,n:'2 · Bajo y agudo alternados',seq:N('6-0 1-0 6-0 1-0 6-0 1-0 6-0 1-0'),t:'Pulgar en la cuerda 6 e índice en la 1, sin pisar nada.'},
+ {id:'b3',g:'basico',lv:1,n:'3 · Estrellita',seq:N('3-0 3-0 2-3-3 2-3-3 1-0 1-0 2-3-3 2-1-1 2-1-1 2-0 2-0 3-2-2 3-2-2 3-0 2-3-3 2-3-3 2-1-1 2-1-1 2-0 2-0 3-2-2 2-3-3 2-3-3 2-1-1 2-1-1 2-0 2-0 3-2-2 3-0 3-0 2-3-3 2-3-3 1-0 1-0 2-3-3 2-1-1 2-1-1 2-0 2-0 3-2-2 3-2-2 3-0'),t:'Melodía infantil en 3 cuerdas. Dedos 1, 2 y 3.'},
+ {id:'b4',g:'basico',lv:1,n:'4 · Oda a la alegría',seq:N('1-0 1-0 1-1-1 1-3-3 1-3-3 1-1-1 1-0 2-3-3 2-1-1 2-1-1 2-3-3 1-0 1-0 2-3-3 2-3-3 1-0 1-0 1-1-1 1-3-3 1-3-3 1-1-1 1-0 2-3-3 2-1-1 2-1-1 2-3-3 1-0 2-3-3 2-1-1 2-1-1'),t:'Beethoven en las 2 cuerdas más finas. Dedos 1 y 3.'},
+ {id:'b5',g:'basico',lv:1,n:'5 · Cadencia andaluza',seq:N('1-5-4 1-3-3 1-1-1 1-0'),t:'La · Sol · Fa · Mi en una sola cuerda: primer sabor flamenco.'},
  {id:'d0',g:'dedos',lv:1,n:'Araña en una sola cuerda',seq:back(N('1-1-1 1-2-2 1-3-3 1-4-4')),t:'Solo la cuerda 1, dedos 1-2-3-4 ida y vuelta. El punto de partida para soltar los dedos.'},
  {id:'d1',g:'dedos',lv:1,n:'Araña en el traste 5',seq:spider(5),t:'Un dedo por traste (1-2-3-4) en cada cuerda. Aquí los trastes son más cortos y es más cómodo.'},
  {id:'d2',g:'dedos',lv:2,n:'Araña en el traste 1',seq:spider(1),t:'El mismo ejercicio abajo, donde los trastes son más anchos y hay que estirar más.'},
@@ -216,13 +224,13 @@ const EX=[
  {id:'d5',g:'dedos',lv:3,n:'Estiramiento 1 y 4',seq:back(pat([1,4],[1,4])),t:'Abre la mano entre índice y meñique. Si duele, para.'},
  {id:'d6',g:'dedos',lv:4,n:'Araña al revés 4-3-2-1',seq:back(pat([4,3,2,1],[4,3,2,1])),t:'Empieza con el meñique, el dedo más débil.'}
 ];
-const DEF={acordes:{bpm:60,bps:4,opt:[8,4,2,1]},melodias:{bpm:70,bps:1,opt:[2,1,.5]},dedos:{bpm:60,bps:1,opt:[2,1,.5]}};
+const DEF={acordes:{bpm:60,bps:4,opt:[8,4,2,1]},melodias:{bpm:70,bps:1,opt:[2,1,.5]},dedos:{bpm:60,bps:1,opt:[2,1,.5]},basico:{bpm:60,bps:1,opt:[2,1,.5]}};
 const OPTL={acordes:{8:'8 tiempos (dos compases)',4:'4 tiempos (un compás)',2:'2 tiempos',1:'1 tiempo (muy seguido)'},melodias:{2:'2 tiempos (nota larga)',1:'1 tiempo',.5:'medio tiempo (dos por pulso)'}};
-OPTL.dedos=OPTL.melodias;
+OPTL.dedos=OPTL.melodias;OPTL.basico=OPTL.melodias;
 const LV=['','Nivel 1 · para empezar','Nivel 2','Nivel 3','Nivel 4 · reto'];
 
 const load=()=>{try{return JSON.parse(localStorage.getItem('guitarra-tv'))||{}}catch(e){return{}}};
-const st=Object.assign({tab:'acordes',learn:false,pv:true,abc:false,dn:false,snd:true,met:true,next:true,auto:false,chord:'Lam',note:'nat',exA:'c1',exD:'d1',bpm:{},bps:{},rec:{},bar:true,tw:120,tr:30,ts:5,mb:60,mc:4,mw:false},load());
+const st=Object.assign({tab:'acordes',learn:false,pv:true,abc:false,dn:false,snd:true,met:true,next:true,auto:false,chord:'Lam',note:'nat',exA:'c1',exD:'b1',bpm:{},bps:{},rec:{},bar:true,tw:120,tr:30,ts:5,mb:60,mc:4,mw:false},load());
 const save=()=>{try{localStorage.setItem('guitarra-tv',JSON.stringify(st))}catch(e){}};
 const nn=i=>(st.abc?EN:ES)[i];
 const noteAt=(s,f)=>(OPEN[s]+f)%12;
@@ -334,7 +342,7 @@ function refresh(){
   }
   $('#nowName').textContent=cur.name;$('#nowSub').textContent=cur.sub;
   $('#nx').hidden=!cur.next;$('#nextName').textContent=cur.next||'';$('#tip').textContent=cur.tip||'';
-  where();draw();
+  where();draw();markTab();
 }
 
 /* ---------- reproductor de ejercicios ---------- */
@@ -374,6 +382,27 @@ function setBpm(v,abs){const e=curEx(),b=Math.min(220,Math.max(30,abs?v:bpmOf(e)
 function li(){const e=curEx(),el=$('#li');if(el)el.textContent=`Vuelta ${P.on?P.loop+1:0} · Tu récord: ${st.rec[e.id]?st.rec[e.id]+' pulsos por minuto':'todavía no'}`}
 function ui(){const g=$('#go');if(g){g.textContent=P.on?'■ Parar':'▶ Empezar';g.classList.toggle('on',P.on)}li()}
 
+/* ---------- tablatura escrita ---------- */
+const SN=['e','B','G','D','A','E'];
+function tabHTML(e){
+  if(e.g==='acordes')return'';
+  const per=12,rows=[];
+  for(let k=0;k<e.seq.length;k+=per){
+    const L=SN.map(n=>n+'|-');
+    e.seq.slice(k,k+per).forEach((p,j)=>{
+      const li=5-p.s,w=String(p.f).length;
+      for(let l=0;l<6;l++)L[l]+=(l===li?`<span data-i="${k+j}">${p.f}</span>`:'-'.repeat(w))+'-';
+    });
+    rows.push(L.map(x=>x+'|').join('\n'));
+  }
+  return rows.join('\n\n');
+}
+function markTab(){
+  const tb=$('#tabv');if(!tb)return;
+  tb.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));
+  if(P.on&&(st.tab==='ejercicios'||st.tab==='dedos')){const sp=tb.querySelector(`[data-i="${P.idx}"]`);if(sp)sp.classList.add('now')}
+}
+
 /* ---------- paneles ---------- */
 function panel(){
   const p=$('#panel'),t=st.tab;
@@ -403,12 +432,12 @@ function panel(){
     return;
   }
   const e=curEx(),b=bpmOf(e),bs=bpsOf(e);
-  const groups=t==='dedos'?[['dedos','Calentamiento de dedos']]:[['acordes','Cambios de acordes'],['melodias','Melodías y escalas']];
+  const groups=t==='dedos'?[['basico','Nivel básico: soltar dedos (con tablatura)'],['dedos','Calentamiento de dedos']]:[['acordes','Cambios de acordes'],['melodias','Melodías y escalas']];
   const extra=t==='dedos'
     ?`<div class="info"><h3>Para soltar los dedos</h3><ul><li>Calienta 3 a 5 minutos antes de tocar.</li><li>Pisa con la punta del dedo, justo detrás del traste.</li><li>Deja los dedos cerca de las cuerdas: no los levantes de más.</li><li>Si la nota suena más aguda de lo normal, aprietas de más o empujas la cuerda de lado: usa solo la fuerza justa para que suene limpia.</li><li>Si zumba, acerca el dedo al traste. Si suena apagada, arquea el dedo para no tocar la cuerda de al lado.</li><li>Afina antes de cada práctica: las cuerdas nuevas se desafinan solas la primera semana.</li><li>Las yemas duelen las primeras semanas mientras se forman callos. Si duele la mano o la muñeca, para y descansa.</li></ul></div>`
     :`<div class="info"><h3>Cómo practicar</h3><ul><li>Empieza tan lento que no te equivoques. La velocidad llega sola.</li><li>Mira el círculo punteado: es lo que viene. Prepara los dedos antes del cambio.</li><li>Cuando completes 4 vueltas limpias, sube 5 pulsos.</li></ul></div>`;
   p.innerHTML=`<div class="cols"><div>${groups.map(([g,h])=>`<h2>${h}</h2><div class="exl">${EX.filter(x=>x.g===g).map(x=>`<button class="eb" data-e="${x.id}" aria-pressed="${x.id===e.id}"><span class="lv">Nivel ${x.lv}</span><b>${x.n}</b><small>${x.t}</small></button>`).join('')}</div>`).join('')}${extra}</div>
-  <div class="player"><h2>${e.n}</h2><p class="muted">${LV[e.lv]}</p>
+  <div class="player"><h2>${e.n}</h2><p class="muted">${LV[e.lv]}</p>${e.g!=='acordes'?`<h3>Tablatura</h3><pre class="tab" id="tabv" aria-label="Tablatura del ejercicio">${tabHTML(e)}</pre>`:''}
   <div class="tempo"><button id="mn" aria-label="Más lento">−5</button><div class="bpm"><b id="bv">${b}</b><span>pulsos por minuto</span><em id="sl">${spd(b)}</em></div><button id="pl" aria-label="Más rápido">+5</button></div>
   <input type="range" id="br" min="30" max="220" step="5" value="${b}" aria-label="Velocidad">
   <div class="row"><label for="bs">${e.g==='acordes'?'Tiempos en cada acorde':'Tiempos en cada nota'}</label><select id="bs">${DEF[e.g].opt.map(v=>`<option value="${v}"${v===bs?' selected':''}>${OPTL[e.g][v]}</option>`).join('')}</select></div>
